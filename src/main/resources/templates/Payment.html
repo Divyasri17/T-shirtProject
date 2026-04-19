@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Checkout - Urban Style</title>
+    <!-- typography matching the previous pages -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="Payment.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Secure Checkout</h1>
+      <p>Complete your order securely.</p>
+    </header>
+
+    <main class="payment-wrapper">
+      <!-- Left Area: Billing and Payment Methods -->
+      <section class="checkout-details-section">
+        <!-- Billing Details Form Block -->
+        <div class="form-block">
+          <h2 class="block-title">1. Billing & Shipping Details</h2>
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Eleanor Vance"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="phoneNumber">Phone Number</label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                name="phoneNumber"
+                placeholder="+91 98765 43210"
+                required
+              />
+            </div>
+
+            <div class="input-group full-width">
+              <label for="emailId">Email Address</label>
+              <input
+                type="email"
+                id="emailId"
+                name="emailId"
+                placeholder="eleanor@example.com"
+                required
+              />
+            </div>
+
+            <div class="input-group full-width">
+              <label for="address">Complete Shipping Address</label>
+              <textarea
+                id="address"
+                name="address"
+                rows="3"
+                placeholder="123 Pastel Avenue, Floor 4..."
+                required
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Methods Box Block -->
+        <div class="form-block">
+          <h2 class="block-title">2. Select Payment Method</h2>
+
+          <div class="payment-options">
+            <!-- Credit Card Option -->
+            <label class="payment-option-label">
+              <input
+                type="radio"
+                name="paymentType"
+                value="credit_card"
+                checked
+              />
+              <div class="payment-card">
+                <div class="radio-circle"></div>
+                <div class="payment-info">
+                  <span class="payment-title">Credit / Debit Card</span>
+                  <span class="payment-desc"
+                    >Visa, Mastercard, Amex supported</span
+                  >
+                </div>
+                <div class="payment-icon">💳</div>
+              </div>
+            </label>
+
+            <!-- PhonePe / UPI Option -->
+            <label class="payment-option-label">
+              <input type="radio" name="paymentType" value="phonepe" />
+              <div class="payment-card">
+                <div class="radio-circle"></div>
+                <div class="payment-info">
+                  <span class="payment-title">PhonePe / UPI</span>
+                  <span class="payment-desc"
+                    >Pay instantly using your UPI app</span
+                  >
+                </div>
+                <div class="payment-icon">📱</div>
+              </div>
+            </label>
+
+            <!-- Bank Transfer Option -->
+            <label class="payment-option-label">
+              <input type="radio" name="paymentType" value="bank_transfer" />
+              <div class="payment-card">
+                <div class="radio-circle"></div>
+                <div class="payment-info">
+                  <span class="payment-title">Bank Transfer</span>
+                  <span class="payment-desc">Direct NEFT/RTGS transaction</span>
+                </div>
+                <div class="payment-icon">🏦</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Area: Order Summary -->
+      <section class="checkout-summary-section">
+
+<form action="/payment/save" method="post">
+
+  <!-- 🔥 PAYMENT OPTIONS INSIDE FORM -->
+  <div class="payment-options">
+
+    <label>
+      <input type="radio" name="paymentType" value="credit_card" checked>
+      Credit / Debit Card
+    </label>
+
+    <label>
+      <input type="radio" name="paymentType" value="phonepe">
+      PhonePe / UPI
+    </label>
+
+    <label>
+      <input type="radio" name="paymentType" value="bank_transfer">
+      Bank Transfer
+    </label>
+
+  </div>
+
+  <!-- TOTAL -->
+  <div class="summary-row total-row">
+    <span>Total To Pay</span>
+    <span class="total-amount" th:text="'₹' + ${totalAmount}"></span>
+  </div>
+
+  <!-- BUTTON -->
+  <button type="submit" class="confirm-pay-btn">Confirm Pay</button>
+
+</form>
+
+</section>
+    </main>
+  </body>
+</html>

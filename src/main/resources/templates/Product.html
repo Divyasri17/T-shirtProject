@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products List - Urban Style</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/Product.css" />
+  </head>
+  <body>
+    <!-- Generic Header/Banner for All Categories -->
+    <header class="page-header">
+      <h1>Discover Our Collection</h1>
+      <p>Explore premium apparel and accessories for everyone.</p>
+    </header>
+
+    <main class="page-wrapper">
+    
+      <!-- Filter Bar -->
+      
+<section class="filters-bar">
+
+  
+<form method="get" th:action="@{'/products/' + ${categoryId}}" style="display: contents;">    <!-- SORT -->
+    <div class="filter-group">
+      <label>Sort By</label>
+      <select name="sort">
+        <option value="">Default</option>
+        <option value="price_low" th:selected="${param.sort == 'price_low'}">Price Low to High</option>
+        <option value="price_high" th:selected="${param.sort == 'price_high'}">Price High to Low</option>
+        <!-- <option value="discount_high">Best Discount</option> -->
+      </select>
+    </div>
+
+    <!-- COLOR -->
+    <div class="filter-group">
+      <label>Color</label>
+      <select name="color">
+        <option value="">All Colors</option>
+        <option th:each="c : ${colors}"
+                th:value="${c}"
+                th:text="${c}">
+        </option>
+      </select>
+    </div>
+
+    <!-- BRAND -->
+    <div class="filter-group">
+      <label>Brand</label>
+      <select name="brand">
+        <option value="">All Brands</option>
+        <option th:each="b : ${brands}"
+                th:value="${b.brandName}"
+                th:text="${b.brandName}">
+        </option>
+      </select>
+    </div>
+
+    <button type="submit">Apply</button>
+
+  </form>
+
+</section>
+
+           
+      <!-- Products Container -->
+      <section class="products-grid">
+      
+        <!-- Product Card 3 -->
+        <div th:each="p:${products}" 
+         class="product-card">
+          <div class="product-img-wrapper">
+            <label class="wishlist-label" aria-label="Toggle Wishlist">
+              <input
+                type="checkbox"
+                class="wishlist-checkbox"
+                name="wishlist_3"
+              />
+              <span class="wishlist-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  ></path>
+                </svg>
+              </span>
+            </label>
+            <img
+            th:src="@{${p.imgUrl}}"
+            th:alt="${p.productName}"
+            />
+          </div>
+
+          <div class="product-info">
+            <div class="brand-rating-row">
+         <span class="product-brand" th:text="${p.brand.brandName}"></span>            <span class="rating-box" th:text="${p.rating}"></span>
+            </div>
+
+            <h4 th:text="${p.description}" class="product-name"></h4>
+
+            <div class="price-discount-row">
+              <div class="product-price">
+                <span th:text="'₹' + ${p.price}" class="current-price"></span>
+              </div>
+<span th:if="${p.variants.size() > 0 and p.variants[0].discount > 0}"
+      th:text="${p.variants[0].discount + '% OFF'}">
+</span>  
+  </div>
+
+            <div class="size-selector">
+              <label class="size-option">
+                <input type="radio" name="size_product_3" value="S" />
+                <span class="size-box">S</span>
+              </label>
+              <label class="size-option">
+                <input type="radio" name="size_product_3" value="M" />
+                <span class="size-box">M</span>
+              </label>
+              <label class="size-option">
+                <input type="radio" name="size_product_3" value="L" />
+                <span class="size-box">L</span>
+              </label>
+              <label class="size-option">
+                <input type="radio" name="size_product_3" value="XL" />
+                <span class="size-box">XL</span>
+              </label>
+              <label class="size-option">
+                <input type="radio" name="size_product_3" value="XXL" />
+                <span class="size-box">XXL</span>
+              </label>
+            </div>
+            <!-- <button type="submit" class="add-to-cart-btn">Add to Cart</button> -->
+            <form th:action="@{/cart/add}" method="post">
+    
+    <input type="hidden" name="productId" th:value="${p.productId}" />
+    
+    <button type="submit" class="add-to-cart-btn">
+        Add to Cart
+    </button>
+
+</form>
+          </div>
+        </div>
+        
+      
+      </section>
+    </main>
+  </body>
+</html>

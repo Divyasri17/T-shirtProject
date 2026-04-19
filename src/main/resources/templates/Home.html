@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Style</title>
+    <!-- Google Fonts for stylish typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-wrapper">
+      <header class="navbar">
+        <div class="logo">
+          <a href="index.html">Urban Style<span>.</span></a>
+        </div>
+        <nav class="nav-links">
+          <a href="#" class="active">Homepage</a>
+          <a href="#women">Women's</a>
+          <a href="#men">Men</a>
+          <a href="#kids">Kids</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="icon-actions">
+            <button class="icon-btn wishlist-btn" aria-label="Wishlist">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <button class="icon-btn cart-btn" aria-label="Cart">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              <span id="cart-counter" class="cart-counter">0</span>
+            </button>
+          </div>
+          <a href="/login" class="action-btn">Login</a>
+          <a href="/signup" class="action-btn signup-btn">Sign up</a>
+          <div class="account-dropdown">
+            <button class="account-btn">
+              Account <span class="arrow">▼</span>
+            </button>
+            <div class="dropdown-content">
+              <a href="#">History</a>
+               <a href="/logout">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-section">
+        <!-- Block 1: Images Left (2), Text Right (Top Corner) -->
+        <div class="split-block top-block">
+          <div class="image-group">
+            <div class="img-box offset-up">
+              <img
+                src="https://i.pinimg.com/736x/1e/79/21/1e79211b65390867fbfedbaca35f682c.jpg"
+                alt="Fashion 1"
+              />
+            </div>
+            <div class="img-box offset-down">
+              <img
+                src="https://i.pinimg.com/736x/83/93/2b/83932b6539fa0b17318c7111f7013a42.jpg"
+                alt="Fashion 2"
+              />
+            </div>
+          </div>
+
+          <div class="text-group primary-text-group">
+            <h1>Explore Your Style</h1>
+            <p class="subtitle-text">
+              Refresh your style with on-trend pieces from our best clothing
+              collection.
+            </p>
+            <div class="action-row">
+              <button class="cta-btn" onclick="location.href='#women'">Start Shopping</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 2: Text Left (Bottom Corner), Images Right (2) -->
+        <div class="split-block bottom-block">
+          <div class="text-group secondary-text-group">
+            <div class="trendy-callout">
+              <span class="badge-text">Spotlight</span>
+              <h2>Trendy Outfit<br />of the day</h2>
+              <div class="divider"></div>
+              <p class="desc-text">
+                Refresh your style with on-trend pieces from our best clothing
+                collection.
+              </p>
+            </div>
+          </div>
+
+          <div class="image-group">
+            <div class="img-box offset-up">
+              <img
+                src="https://i.pinimg.com/1200x/02/2b/86/022b86d246284ead5dcfbd620201c0e4.jpg"
+                alt="Fashion 3"
+              />
+            </div>
+            <div class="img-box offset-down">
+              <img
+                src="https://i.pinimg.com/1200x/63/2d/24/632d2468cfd6497e75c3c6e82c77dc07.jpg"
+                alt="Fashion 4"
+              />
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <h2 id="women" class="section-title title-womens">Women's Collection</h2>
+      <!-- Women's Section Banner -->
+      <section class="womens-banner-container">
+        <div class="womens-banner">
+          <div class="banner-content">
+            <h2 class="stylish-quote">
+              “Not just fashion — it’s your statement.”
+            </h2>
+            <a href="/category/women" class="shop-now-btn">SHOP NOW</a>
+          </div>
+          <div class="banner-visuals">
+            <div class="slice-yellow"></div>
+            <div class="slice-img">
+              <img
+                src="https://i.pinimg.com/1200x/18/60/93/1860936f60166b69ca51d64d7764d4af.jpg"
+                alt="Womens Style 1"
+              />
+            </div>
+            <div class="slice-img">
+              <img
+                src="https://i.pinimg.com/736x/9b/75/d4/9b75d421cecbfc4abfca9c369c258ced.jpg"
+                alt="Womens Style 2"
+              />
+            </div>
+            <div class="slice-img">
+              <img
+                src="https://i.pinimg.com/736x/3b/65/3a/3b653a1506c0b8724502dccc110e6e35.jpg"
+                alt="Womens Style 3"
+              />
+            </div>
+          </div>
+          <div class="banner-outline"></div>
+        </div>
+      </section>
+
+      <h2 id="men" class="section-title title-mens">Men's Collection</h2>
+      <!-- Men's Section Checkerboard Grid -->
+      <section class="mens-section-container">
+        <div class="mens-grid">
+          <!-- Top Left: Stylish Text -->
+          <div class="grid-cell top-left-cell">
+            <h2 class="mens-heading">Step in. Own your style.</h2>
+          </div>
+          <!-- Top Right: Image -->
+          <div class="grid-cell img-cell top-right-cell">
+            <img src="https://i.pinimg.com/1200x/ad/19/30/ad1930686311a1a2abb83bbda4a8a3ec.jpg" alt="Men's Fashion 1">
+          </div>
+          <!-- Bottom Left: Image -->
+          <div class="grid-cell img-cell bottom-left-cell">
+            <img src="https://i.pinimg.com/736x/1b/66/40/1b66403d9fd9eee0d8594f1e22c845d8.jpg" alt="Men's Fashion 2">
+          </div>
+          <!-- Bottom Right: Action Button -->
+          <div class="grid-cell bottom-right-cell">
+            <p class="mens-subtext">Elevate your daily wardrobe with our premium menswear collection.</p>
+            <a href="/category/men" class="shop-now-btn dark-btn">SHOP NOW</a>
+          </div>
+        </div>
+      </section>
+
+      <h2 id="kids" class="section-title title-kids">Kids Collection</h2>
+      <!-- Kids Section Banner -->
+      <section class="kids-section-container">
+        <div class="kids-banner">
+          <div class="kids-content">
+            <h2 class="kids-heading">Adorable Kids Fashion</h2>
+            <p class="kids-subtext">Cute & Stylish Outfits for Your Little Ones</p>
+            <a href="/category/kids" class="shop-now-btn pink-btn">Shop Now</a>
+          </div>
+          <div class="kids-visuals">
+             <!-- Playful image of kids clothing / lifestyle -->
+             <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=800&auto=format&fit=crop" alt="Kids Fashion">
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Small script to handle the cart increasing when 'Shop Now' / 'Start Shopping' is clicked -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        let cartCount = 0;
+        const cartCounter = document.getElementById('cart-counter');
+        const shopBtns = document.querySelectorAll('.shop-now-btn, .cta-btn');
+        
+        shopBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            cartCount++;
+            cartCounter.textContent = cartCount;
+            // Little bounce animation
+            cartCounter.style.transform = 'scale(1.3) translateY(-12px)';
+            setTimeout(() => {
+              cartCounter.style.transform = 'scale(1) translateY(-8px)';
+            }, 200);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

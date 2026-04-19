@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - Urban Style</title>
+    <!-- typography matching the previous pages -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+<link rel="stylesheet" th:href="@{/Cart1.css}" />
+    
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Your Cart</h1>
+    </header>
+
+    <main class="cart-wrapper">
+      <!-- Left Area: Cart Items -->
+      <section class="cart-items-section">
+      
+        
+ <div th:each="entry : ${cart}" class="cart-item">
+
+  <div class="item-img-container">
+    <img th:src="@{${entry.key.imgUrl}}" alt="product" />
+  </div>
+
+  <div class="item-details">
+    <div class="item-header">
+      <h3 class="item-title" th:text="${entry.key.productName}"></h3>
+
+      <a th:href="@{/cart/remove(productId=${entry.key.productId})}" 
+         class="remove-btn">
+        ✕ Remove
+      </a>
+    </div>
+
+    <div class="item-metrics-row">
+
+      <!-- Price -->
+      <div class="metric-block">
+        <span class="metric-label">Price</span>
+        <div class="price-stack">
+          <span class="current-price" th:text="'₹' + ${entry.key.price}"></span>
+        </div>
+      </div>
+
+      <!-- <!-- Quantity (static for now) -->
+     <!--  <div class="metric-block">
+  <span class="metric-label">Quantity</span>
+  <div class="quantity-controls">
+    <button type="button" class="qty-btn minus">-</button>
+    <input type="number" class="qty-input" value="1" readonly />
+    <button type="button" class="qty-btn plus">+</button>
+  </div>
+</div> -->
+
+<!-- <div class="metric-block">
+  <span class="metric-label">Quantity</span>
+  <div class="quantity-controls">
+
+    <a th:href="@{/cart/decrease(productId=${p.productId})}" 
+       class="qty-btn minus">-</a>
+
+    <input type="text" class="qty-input" value="1" readonly />
+
+    <a th:href="@{/cart/increase(productId=${p.productId})}" 
+       class="qty-btn plus">+</a>
+
+  </div>
+</div>
+ --> 
+ 
+ <div class="metric-block">
+  <span class="metric-label">Quantity</span>
+  <div class="quantity-controls">
+
+    <a th:href="@{/cart/decrease(productId=${entry.key.productId})}" 
+       class="qty-btn minus">-</a>
+
+<input type="text" class="qty-input" th:value="${entry.value}" readonly />
+    <a th:href="@{/cart/increase(productId=${entry.key.productId})}" 
+       class="qty-btn plus">+</a>
+
+  </div>
+</div>
+ 
+      <!-- Total -->
+      <div class="metric-block item-total-block">
+        <span class="metric-label">Total</span>
+        <span class="item-total-price" th:text="'₹' + ${entry.key.price*entry.value}"></span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+              </section>
+
+      <!-- Right Area: Order Summary -->
+      <section class="cart-summary-section">
+        <h2 class="summary-title">Summary</h2>
+
+        <div class="summary-list">
+        
+         <div th:each="entry : ${cart}" class="summary-item">
+<span class="summary-item-name" 
+      th:text="${entry.key.productName + ' x ' + entry.value}"></span>  <span class="summary-item-price" th:text="'₹' + ${entry.key.price*entry.value}"></span>
+</div>
+          
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row total-row">
+          <span>TOTAL</span>
+          <span class="total-amount" th:text="'₹' + ${total}"></span>
+        </div>
+
+        <form action="/checkout" method="get">
+  <button type="submit" class="checkout-btn">
+    PROCEED TO CHECKOUT
+  </button>
+</form>
+      </section>
+    </main>
+  </body>
+</html>

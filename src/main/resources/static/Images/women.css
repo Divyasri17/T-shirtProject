@@ -1,0 +1,214 @@
+:root {
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --text-primary: #1a2a3a;
+  --text-secondary: #5a6a7a;
+  --white: #ffffff;
+  --brand-color: #176b4f;
+  --bg-color: #f8fafc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--white);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.page-wrapper {
+  padding: 2rem 5%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* --- Women's Categories Section --- */
+.womens-category-section {
+  padding: 4rem 0;
+  margin-bottom: 3rem;
+}
+
+.cat-header-banner {
+  display: flex;
+  background-color: #e0f2fe; /* Light pastel blue, matching inspiration */
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 4rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.cat-banner-img {
+  flex: 0 0 50%;
+}
+.cat-banner-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.cat-banner-text {
+  flex: 1;
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.discount-tag {
+  color: #0369a1;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.cat-banner-text h2 {
+  font-family: var(--font-heading);
+  font-size: 3.2rem;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: #0f172a;
+}
+
+.cat-banner-text p {
+  color: #334155;
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.shop-now-btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s;
+  text-align: center;
+  width: max-content;
+}
+
+.pink-btn {
+  background-color: #fb6f92;
+  color: var(--white);
+}
+
+.pink-btn:hover {
+  background-color: #ff8fab;
+  box-shadow: 0 10px 20px rgba(251, 111, 146, 0.3);
+  transform: translateY(-2px);
+}
+
+.category-grid-title {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--text-primary);
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* This magically centers the last uneven row! */
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.category-card {
+  flex: 0 0 calc(33.333% - 1.34rem); /* 3 Columns exactly */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding-bottom: 0.5rem;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08); /* Lift effect */
+}
+
+/* Pastel Theme applying to backgrounds */
+.category-card:nth-child(3n+1) { background-color: #fff1f2; } /* Pastel pink */
+.category-card:nth-child(3n+2) { background-color: #f0fdf4; } /* Pastel mint */
+.category-card:nth-child(3n+3) { background-color: #e0e7ff; } /* Pastel lavender */
+
+.card-img-wrapper {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+  border-radius: 0 0 16px 16px;
+}
+
+.category-card:hover .card-img-wrapper img {
+  transform: scale(1.08);
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1.5rem 1rem 1.5rem;
+}
+
+.card-info h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1e293b;
+  font-family: var(--font-heading);
+}
+
+.add-to-cart-btn {
+  background-color: var(--white);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  color: var(--text-primary);
+  transition: all 0.3s;
+}
+
+.add-to-cart-btn:hover {
+  background-color: var(--brand-color);
+  color: var(--white);
+  transform: rotate(-10deg) scale(1.1);
+}
+
+/* Responsive category sections */
+@media (max-width: 950px) {
+  .category-card { flex: 0 0 calc(50% - 1rem); } /* 2 columns on tablet */
+  .cat-header-banner { flex-direction: column; }
+  .cat-banner-img { height: 350px; }
+}
+@media (max-width: 600px) {
+  .category-card { flex: 0 0 100%; } /* 1 column on mobile */
+  .cat-banner-text { padding: 3rem 2rem; }
+  .cat-banner-text h2 { font-size: 2.4rem; }
+}

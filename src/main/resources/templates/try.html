@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SNAPFIT Signup</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #E6F7F1; /* pastel mint */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.signup-card {
+    background: #ffffff;
+    padding: 30px;
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+/* Logo */
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Heading */
+h2 {
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* Input fields */
+.input-box {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 10px;
+    background: #f3f3f3;
+    font-size: 14px;
+}
+
+/* Button */
+.signup-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: black;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    opacity: 0.8;
+}
+
+/* Footer */
+.footer {
+    margin-top: 15px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-card">
+    <div class="logo">SNAPFIT</div>
+    <h2>Sign Up</h2>
+
+    <input type="text" placeholder="Full Name" class="input-box">
+    <input type="email" placeholder="Email" class="input-box">
+    <input type="password" placeholder="Password" class="input-box">
+    <input type="password" placeholder="Confirm Password" class="input-box">
+
+    <button class="signup-btn">Create Account</button>
+
+    <div class="footer">
+        Already have an account? <b>Login</b>
+    </div>
+</div>
+
+</body>
+</html>
